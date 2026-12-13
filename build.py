@@ -375,7 +375,7 @@ def page(L, key, title, body):
 <meta name="description" content="{html.escape(T[L]['desc'])}">
 <link rel="alternate" hreflang="{'tr' if L == 'en' else 'en'}" href="{other}">
 <link rel="icon" href="{pre}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{pre}site.css">{css_extra}
+<link rel="stylesheet" href="{pre}site.css?v=3">{css_extra}
 </head>
 <body>
 <header class="top"><div class="wrap">
