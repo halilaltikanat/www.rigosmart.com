@@ -93,9 +93,17 @@ p{margin:0 0 1em}
 .feat.flip .ftext{order:2}
 .ftext p{color:var(--ink2);font-size:17px}
 .num{font-size:13px;font-weight:700;color:var(--or2);letter-spacing:.12em}
-.fimg{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--rule);box-shadow:0 24px 60px -28px rgba(0,0,0,.35)}
-.fimg img{transition:transform .6s ease}
-.fimg:hover img{transform:scale(1.015)}
+.fimg{margin:0;min-width:0}
+.feat.wide .wrap{display:block}
+.feat.wide .ftext{max-width:760px;margin-bottom:34px}
+/* App window frame around every screenshot */
+.win{background:#0b111c;border:1px solid #2a3442;border-radius:12px;overflow:hidden;box-shadow:0 28px 70px -30px rgba(0,0,0,.55)}
+.win .wbar{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;background:#161d29;border-bottom:1px solid #263041}
+.win .wbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57;flex:none}
+.win .wbar i:nth-child(2){background:#febc2e}
+.win .wbar i:nth-child(3){background:#28c840}
+.win .wbar span{flex:1;text-align:center;margin-right:50px;font-size:12px;color:#8b97a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win img{width:100%;height:auto;display:block}
 
 /* Mobile showcase */
 .mobile{background:var(--dark);color:var(--dtext)}

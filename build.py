@@ -50,9 +50,43 @@ def video(vid, title, lang=None):
             f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
             f'<figcaption>{tag}{t}</figcaption></figure>')
 
+def dims(img):
+    """Width and height of a JPEG in this folder, so every <img> keeps its real proportions."""
+    with open(os.path.join(ROOT, img), "rb") as f:
+        d = f.read()
+    i = 2
+    while i < len(d):
+        if d[i] != 0xFF:
+            i += 1
+            continue
+        m = d[i + 1]
+        if m in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+    return 1600, 900
+
+def shot(img, alt, cls="fimg", lazy=True):
+    """A screenshot shown inside an app window frame."""
+    w, h = dims(img)
+    ld = ' loading="lazy"' if lazy else ""
+    return (f'<figure class="{cls} win"><div class="wbar"><i></i><i></i><i></i><span>Rigo Smart Sound Engineer</span></div>'
+            f'<img src="{img}" alt="{html.escape(alt)}"{ld} width="{w}" height="{h}"></figure>')
+
+def feat_row(n, img, alt, title, text, flip):
+    w, h = dims(img)
+    if w / h > 1.6:
+        return f"""<section class="feat wide"><div class="wrap">
+  <div class="ftext"><p class="num">{n:02d}</p><h2>{title}</h2><p>{text}</p></div>
+  {shot(img, alt)}
+</div></section>"""
+    return f"""<section class="feat{' flip' if flip else ''}"><div class="wrap">
+  <div class="ftext"><p class="num">{n:02d}</p><h2>{title}</h2><p>{text}</p></div>
+  {shot(img, alt)}
+</div></section>"""
+
 def phone(img, alt, cap=""):
     c = f"<figcaption>{cap}</figcaption>" if cap else ""
-    return f'<figure class="phone"><div class="pframe"><img src="{img}" alt="{alt}" loading="lazy" width="500" height="723"></div>{c}</figure>'
+    return f'<figure class="phone"><div class="pframe"><img src="{img}" alt="{alt}" loading="lazy" width="{dims(img)[0]}" height="{dims(img)[1]}"></div>{c}</figure>'
 
 CONSOLES = [
     # (console, connection, Rigo functions EN, TR)
@@ -198,12 +232,12 @@ def home(L):
     en = L == "en"
     rows = []
     # The hero already shows the console view, so the home page starts with the second feature.
+    flip = False
     for n, (img, alt, te, xe, tt, xt) in enumerate(FEATURES[1:]):
         title, text = (te, xe) if en else (tt, xt)
-        rows.append(f"""<section class="feat{' flip' if n % 2 else ''}"><div class="wrap">
-  <div class="ftext"><p class="num">{n + 1:02d}</p><h2>{title}</h2><p>{text}</p></div>
-  <figure class="fimg"><img src="{img}" alt="{alt}" loading="lazy" width="1568" height="709"></figure>
-</div></section>""")
+        rows.append(feat_row(n + 1, img, alt, title, text, flip))
+        if dims(img)[0] / dims(img)[1] <= 1.6:
+            flip = not flip
         if n == 0:
             rows.append(mobile(L))
     more = "".join(f'<div class="mi"><h3>{h}</h3><p>{t}</p></div>' for h, t in MORE[L])
@@ -217,7 +251,7 @@ def home(L):
   </div></div>
   <p class="lead">{'Control your digital console from a Mac, a PC, an iPad or an Android phone. Align delay towers, stop feedback, run automix and line check, and see the whole stage on one screen.' if en else 'Dijital konsolunuzu Mac, PC, iPad veya Android telefondan yönetin. Delay kulelerini hizalayın, feedback’i kesin, otomiks ve line check yapın, tüm sahneyi tek ekranda görün.'}</p>
   <p class="cta"><a class="btn" href="download.html">{'Download Rigo' if en else "Rigo'yu indir"}</a> <a class="btn ghost" href="videos.html">{'Watch the overview' if en else 'Tanıtımı izleyin'}</a></p>
-  <figure class="heroshot"><img src="shot-console.jpg" alt="Rigo console view" width="1568" height="709"></figure>
+  {shot("shot-console.jpg", "Rigo console view", "heroshot", False)}
   <div class="stats">{stats}</div>
 </div></section>
 {''.join(rows)}
@@ -249,8 +283,11 @@ def pages(L):
     P["index"] = (T[L]["title"], home(L))
 
     cards = []
-    for img, alt, te, xe, tt, xt in FEATURES:
-        cards.append(f'<div class="card"><img src="{img}" alt="{alt}" loading="lazy" width="1568" height="709"><h3>{te if en else tt}</h3><p>{xe if en else xt}</p></div>')
+    flip = False
+    for n, (img, alt, te, xe, tt, xt) in enumerate(FEATURES):
+        cards.append(feat_row(n + 1, img, alt, te if en else tt, xe if en else xt, flip))
+        if dims(img)[0] / dims(img)[1] <= 1.6:
+            flip = not flip
     more = "".join(f'<div class="mi"><h3>{h}</h3><p>{t}</p></div>' for h, t in MORE[L])
     P["features"] = ("Features · Rigo" if en else "Özellikler · Rigo", f"""
 <section class="intro"><div class="wrap">
@@ -258,7 +295,7 @@ def pages(L):
   <h1>{'Smart tools for live sound' if en else 'Canlı ses için akıllı araçlar'}</h1>
   <p>{'Rigo connects to your console over the network and adds the tools a sound engineer reaches for at every show: alignment, feedback control, automix, line check and a live picture of the stage.' if en else 'Rigo konsolunuza ağ üzerinden bağlanır ve ses teknisyeninin her şovda ihtiyaç duyduğu araçları ekler: hizalama, feedback kontrolü, otomiks, line check ve sahnenin canlı görüntüsü.'}</p>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="cards">{''.join(cards)}</div></div></section>
+{''.join(cards)}
 {mobile(L)}
 <section class="sec band"><div class="wrap">
   <h2 class="big">{'More tools' if en else 'Diğer araçlar'}</h2>
@@ -398,7 +435,7 @@ def page(L, key, title, body):
 <meta property="og:image" content="https://rigosmart.github.io/shot-console.jpg">
 <link rel="alternate" hreflang="{'tr' if en else 'en'}" href="{other}">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap">
