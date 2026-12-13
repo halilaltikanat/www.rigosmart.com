@@ -1,0 +1,88 @@
+/* Rigo website. Plain, product-first, no frameworks. */
+:root{
+  --ink:#16191c; --ink2:#4b535b; --mute:#7a838c; --rule:#d9dde1; --bg:#fff; --panel:#f4f5f6;
+  --dark:#15181c; --acc:#ff5a36;
+  --w:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+a:hover{color:var(--acc)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.14em;font-size:15px}
+.mark svg{width:22px;height:22px}
+.nav{display:flex;gap:22px;font-size:14px;flex:1}
+.nav a{text-decoration:none;color:var(--ink2)}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc);padding-bottom:18px;margin-bottom:-20px}
+.lang{font-size:13px;color:var(--mute)}
+.lang a{text-decoration:none}
+.lang b{color:var(--ink);font-weight:600}
+.menu-btn{display:none}
+
+/* type */
+h1{font-size:34px;line-height:1.15;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 10px;font-weight:650}
+h3{font-size:16px;margin:0 0 6px;font-weight:650}
+p{margin:0 0 14px;color:var(--ink2)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.small{font-size:13px;color:var(--mute)}
+
+/* sections */
+.sec{padding:56px 0;border-bottom:1px solid var(--rule)}
+.sec:last-of-type{border-bottom:0}
+.intro{padding:52px 0 36px}
+.intro p{font-size:18px;max-width:640px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.notice{border-left:3px solid var(--acc);background:var(--panel);padding:12px 16px;font-size:14px;color:var(--ink2);margin:20px 0 0;max-width:640px}
+
+/* product image: real faceplates rendered by the app's own code */
+.shot{background:var(--dark);padding:18px;overflow:hidden}
+.shot .ra-rack{max-width:100%}
+.shot-cap{font-size:12px;color:var(--mute);margin:8px 0 0}
+.shot.scaled{height:auto}
+.shot.scaled .ra-rack{max-width:none;transform:scale(var(--s,.6));transform-origin:top left;width:calc(100% / var(--s,.6))}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+td.st{white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--rule);color:var(--ink2)}
+.pill.dev{border-color:#e4b24a;color:#8a6200}
+.pill.no{color:var(--mute)}
+
+/* manual */
+.toc{columns:2;padding-left:18px;margin:0}
+.toc li{margin:0 0 6px}
+.chap{padding:28px 0;border-top:1px solid var(--rule)}
+.chap ol,.chap ul{color:var(--ink2);padding-left:20px}
+.chap li{margin:0 0 6px}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--rule);padding:1px 5px;background:var(--panel)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+
+/* footer */
+.foot{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:13px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.foot a{color:var(--mute)}
+
+@media (max-width:820px){
+  h1{font-size:28px}
+  .cols,.cols2{grid-template-columns:1fr;gap:24px}
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;gap:12px}
+  .nav{order:3;flex-basis:100%;overflow-x:auto;gap:18px}
+  .nav a.on{padding-bottom:6px;margin-bottom:0}
+  .lang{margin-left:auto}
+  .toc{columns:1}
+  .shot.scaled{--s:.42!important}
+  table{font-size:13px}
+}

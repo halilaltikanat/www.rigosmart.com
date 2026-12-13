@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigo · Smart Tonmeister</title>
+<meta name="description" content="Rigo is control software for live-sound digital mixing consoles. Mixer, FX rack, diagnostics and show files on Mac, Windows, iPad, iPhone and Android.">
+<link rel="alternate" hreflang="tr" href="index-tr.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="rigo-analog.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff5a36" stroke-width="2.4"/><path d="M6 12h2l1.5-4 2 8 2-6 1.5 3H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>RIGO</a>
+  <nav class="nav"><a href="index.html" class="on">Overview</a><a href="features.html">Features</a><a href="consoles.html">Consoles</a><a href="download.html">Download</a><a href="manual.html">Manual</a><a href="support.html">Support</a></nav>
+  <div class="lang"><b>EN</b> · <a href="index-tr.html" hreflang="tr">TR</a></div>
+</div></header>
+<main>
+<section class="intro"><div class="wrap">
+  <p class="kicker">Live-sound console control</p>
+  <h1>Rigo</h1>
+  <p>A second control surface for your digital mixing console. Rigo connects over the network and puts the mixer, the FX rack, diagnostic tools and your show files on a Mac, PC, tablet or phone.</p>
+  <p class="notice">Rigo is in development. Builds are not released yet; this page will list them when they are.</p>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="shot scaled" style="--s:0.62"><div class="ra-rack" data-units="Hall Reverb|Fair Comp"></div></div><p class="shot-cap">Rigo FX rack, analog view. These panels are live: drag a control.</p>
+</div></section>
+<section class="sec"><div class="wrap cols">
+  <div><h3>Mixer</h3><p>Faders, mute, solo, gate, compressor, EQ and insert status for every channel, in banks of 4, 8 or 16 depending on the screen.</p></div>
+  <div><h3>FX rack</h3><p>Each effect opens as a hardware-style faceplate with real knobs, meters and switches. A plain view is available too.</p></div>
+  <div><h3>Diagnose</h3><p>Input checks, alignment helpers and feedback warnings, with one quiet system-health indicator.</p></div>
+</div></section>
+<section class="sec"><div class="wrap cols2">
+  <div><h2>Platforms</h2><p>macOS, Windows, iPad, iPhone and Android, from one codebase. Release status is on the download page.</p><p><a href="download.html">Download status →</a></p></div>
+  <div><h2>Consoles</h2><p>First test consoles are Yamaha DM7, Yamaha CL, Behringer X32 and Midas M32, followed by WING, X Air and HM Audio DM. The console page shows the status of each one.</p><p><a href="consoles.html">Console list →</a></p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>Technical data</h2>
+  <table>
+   <tr><td style="width:34%">Host</td><td>macOS (Apple silicon and Intel), Windows 64-bit</td></tr>
+   <tr><td>Remote control</td><td>iPad, iPhone, Android phone, on the same network as the host</td></tr>
+   <tr><td>Console connection</td><td>Ethernet or Wi-Fi access point; OSC over UDP where the console supports it</td></tr>
+   <tr><td>Monitored channels</td><td>Up to 64 (planned)</td></tr>
+   <tr><td>FX views</td><td>Analog faceplate or plain, per user setting</td></tr>
+   <tr><td>Interface languages</td><td>English, Turkish; more planned</td></tr>
+   <tr><td>Safety</td><td>Nothing is sent to the console unless Write is on; changes during a show need the engineer's approval</td></tr>
+  </table>
+  <p class="small" style="margin-top:12px">Planned values may change before release.</p>
+</div></section>
+<section class="sec"><div class="wrap cols2">
+  <div><h2>Developer</h2><p>Rigo is developed by Halil Altıkanat, a live and broadcast sound engineer based in Istanbul. He has mixed corporate events and concerts at Istanbul venues and worked as a senior sound mixer in sports broadcasting. Rigo follows the way he works at a show: the computer stays at front of house while the engineer walks the room with a tablet.</p></div>
+  <div><h2>Contact</h2><p>Questions, demo requests and partnership enquiries: see the <a href="support.html">support page</a>.</p></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Developed by Halil Altıkanat. © 2026</span>
+  <span style="max-width:560px">Yamaha, Behringer, Midas, HM Audio, Allen & Heath, Soundcraft, DiGiCo and other product names are trademarks of their owners. Rigo is independent and not affiliated with or endorsed by them.</span>
+</div></footer>
+<script src="rigo-analog.js"></script><script src="site.js"></script>
+</body>
+</html>
