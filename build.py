@@ -13,11 +13,31 @@ NAV = [("index", {"en": "Overview", "tr": "Genel bakış"}),
        ("features", {"en": "Features", "tr": "Özellikler"}),
        ("consoles", {"en": "Consoles", "tr": "Konsollar"}),
        ("download", {"en": "Download", "tr": "İndir"}),
+       ("videos", {"en": "Videos", "tr": "Videolar"}),
        ("manual", {"en": "Manual", "tr": "Kılavuz"}),
        ("support", {"en": "Support", "tr": "Destek"})]
 
 LOGO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff5a36" stroke-width="2.4"/>'
         '<path d="M6 12h2l1.5-4 2 8 2-6 1.5 3H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>')
+
+CHANNEL = "https://www.youtube.com/@RIGOSMART"
+# (YouTube id, language, title as published on the channel)
+VIDEOS = [
+    ("gk_Mf24TeJQ", "en", "Rigo Smart Tonmeister | Smart Mixer Control, Delay Alignment & Automix for Live Sound"),
+    ("KK1H4nst5oU", "tr", "Rigo Smart Tonmeister | Canlı Ses için Akıllı Mikser Kontrolü, Delay Hizalama ve Otomiks"),
+    ("DFwAtzdknIc", "zh", "Rigo 智能调音师 | 现场扩声智能调音台控制、延时对齐与自动混音"),
+]
+LANGNAME = {"en": {"en": "English", "tr": "Turkish", "zh": "Chinese"},
+            "tr": {"en": "İngilizce", "tr": "Türkçe", "zh": "Çince"}}
+
+def video(vid, title, lang=None):
+    """Privacy-enhanced YouTube embed; nothing loads from YouTube until the page scrolls to it."""
+    t = html.escape(title)
+    tag = f'<span class="vlang">{lang}</span>' if lang else ""
+    return (f'<figure class="video"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
+            f'title="{t}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+            f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+            f'<figcaption>{tag}{t}</figcaption></figure>')
 
 def rack(units, scale=None, h=None, cap=""):
     """A live rack of Rigo's own FX faceplates (rendered by rigo-analog.js)."""
@@ -129,6 +149,10 @@ def pages(L):
   <p class="notice">{'Rigo is in development. Builds are not released yet; this page will list them when they are.' if en else 'Rigo geliştirme aşamasında. Kurulum dosyaları henüz yayınlanmadı; yayınlandığında bu sayfada yer alacak.'}</p>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
+  {video(*[(v, t) for v, lg, t in VIDEOS if lg == L][0])}
+  <p class="small" style="margin-top:8px"><a href="videos.html">{'All videos' if en else 'Tüm videolar'} →</a></p>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
   {rack(['Hall Reverb','Fair Comp'], .62, 300, 'Rigo FX rack, analog view. These panels are live: drag a control.' if en else 'Rigo efekt rafı, analog görünüm. Paneller canlıdır: bir kontrolü sürükleyin.')}
 </div></section>
 <section class="sec"><div class="wrap cols">
@@ -232,6 +256,18 @@ def pages(L):
             ("Rigo'nun Behringer, Midas veya Yamaha ile bağlantısı var mı?", "Hayır. Rigo bağımsız bir yazılımdır."),
             ("Ne zaman yayınlanacak?", 'Yayın tarihleri <a href="download.html">indirme sayfasında</a> duyurulacak.')])
     fq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    order = sorted(VIDEOS, key=lambda x: (x[1] != L, x[1] != "en"))
+    vids = "".join(f'<div>{video(v, t, LANGNAME[L][lg])}</div>' for v, lg, t in order)
+    P["videos"] = ("Videos · Rigo" if en else "Videolar · Rigo", f"""
+<section class="intro"><div class="wrap">
+  <p class="kicker">{'Videos' if en else 'Videolar'}</p>
+  <h1>{'See Rigo at work' if en else "Rigo'yu çalışırken izleyin"}</h1>
+  <p>{'Overview videos from the Rigo YouTube channel: mixer control, delay alignment and automix. New tutorials will appear here as they are published.' if en else "Rigo YouTube kanalındaki tanıtım videoları: mikser kontrolü, delay hizalama ve otomiks. Yeni anlatım videoları yayınlandıkça burada yer alacak."}</p>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="vgrid">{vids}</div>
+  <p style="margin-top:24px"><a href="{CHANNEL}">{'Rigo on YouTube' if en else "YouTube'da Rigo"} →</a></p>
+</div></section>""")
     P["support"] = ("Support · Rigo" if en else "Destek · Rigo", f"""
 <section class="intro"><div class="wrap">
   <h1>{'Support' if en else 'Destek'}</h1>
