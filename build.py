@@ -138,34 +138,101 @@ def downloads_table(L):
     rows = "".join(f'<tr><td>{p}</td><td>{r}</td><td class="st"><span class="pill no">{t["status_nr"]}</span></td></tr>' for p, r in plats)
     return f"<table>{head}{rows}</table>"
 
+FEATURES = [
+  # (image, alt, EN title, EN text, TR title, TR text)
+  ("shot-console.jpg", "Rigo mixer view with three consoles connected",
+   "One surface for every console",
+   "Faders, mute, gate, compressor, EQ and insert status for every channel, with input, aux, bus, matrix and DCA layers. Connect several consoles at once and switch between them with one tap. Nothing is written to a console until you turn Write on.",
+   "Her konsol için tek yüzey",
+   "Her kanal için fader, mute, gate, kompresör, EQ ve insert durumu; input, aux, bus, matrix ve DCA katmanları. Aynı anda birden fazla konsola bağlanın, tek dokunuşla aralarında geçin. Write açılmadan konsola hiçbir şey yazılmaz."),
+  ("shot-remote.jpg", "Rigo remote control pairing screen with QR code and PIN",
+   "Control the mixer from your phone",
+   "Keep the Mac at FOH next to the console and walk the room with an iPad or Android phone. Scan the QR code on the same Wi-Fi network; a PIN protects the session. A second code opens wireless alignment directly.",
+   "Mikseri telefondan yönetin",
+   "Mac konsolun yanında FOH'ta kalır; siz elinizde iPad veya Android telefonla salonu dolaşırsınız. Aynı Wi-Fi ağında QR kodu okutun; oturum PIN ile korunur. İkinci kod doğrudan kablosuz hizalamayı açar."),
+  ("shot-align.jpg", "Rigo delay tower alignment panel",
+   "Delay tower alignment",
+   "Enter the distance to the tower and the air temperature. Rigo computes the speed of sound, adds a Haas offset and writes the delay to the chosen output, on matrix or main outputs depending on the console.",
+   "Delay kulesi hizalama",
+   "Kuleye olan mesafeyi ve hava sıcaklığını girin. Rigo ses hızını hesaplar, Haas payını ekler ve gecikmeyi seçilen çıkışa yazar; konsola göre matrix veya main çıkışlarına."),
+  ("shot-delay.jpg", "Rigo monitor and output delay list",
+   "Every output, measured or set by hand",
+   "Type milliseconds, nudge by 0.1 or 1 ms, compute from distance, or send pink noise to one output and measure it automatically. Each output keeps its own delay, so towers at different distances never share one value.",
+   "Her çıkış: ölçerek ya da elle",
+   "Milisaniye yazın, 0,1 veya 1 ms adımlarla oynatın, mesafeden hesaplayın ya da tek bir çıkışa pink noise gönderip otomatik ölçün. Her çıkışın kendi gecikmesi olur; farklı mesafedeki kuleler aynı değeri paylaşmaz."),
+  ("shot-feedback.jpg", "Rigo feedback detection panel",
+   "Automatic feedback suppression",
+   "The Mac's microphone listens to the stage. Peaks that grow and stay at one frequency are flagged as feedback. In auto mode Rigo writes a narrow notch into the target bus EQ (X32 and M32 today, more consoles to follow).",
+   "Otomatik feedback kesme",
+   "Mac'in mikrofonu sahneyi dinler. Büyüyen ve tek frekansta kalan tepeler feedback olarak işaretlenir. Otomatik modda Rigo hedef bus EQ'suna dar bir notch yazar (şimdilik X32 ve M32, diğer konsollar sırada)."),
+  ("shot-stagemix.jpg", "Rigo Smart StageMix stage plot",
+   "Smart StageMix",
+   "Every channel appears as its instrument, at its place on the stage. The ring shows the live level, the number shows the fader, red means muted. Tap an instrument to open its channel, drag it to where it really stands, and move whole groups with one group fader.",
+   "Smart StageMix",
+   "Her kanal, enstrümanının çizimiyle sahnedeki yerinde görünür. Halka canlı seviyeyi, rakam fader'ı gösterir, kırmızı mute demektir. Kanalını açmak için enstrümana dokunun, sahnedeki gerçek yerine sürükleyin, grupları tek bir grup fader'ıyla yönetin."),
+  ("shot-automix.jpg", "Rigo automix view",
+   "Automix for speech",
+   "Gain sharing on the Dugan principle, using the console's own meters and writing to its faders. The talker's microphone opens while the others duck, so total gain stays constant. Priority and linked pairs are set per channel.",
+   "Konuşma için otomiks",
+   "Dugan prensibine göre kazanç paylaşımı; konsolun kendi metrelerini kullanır ve fader'lara yazar. Konuşanın mikrofonu açılır, diğerleri kısılır; toplam kazanç sabit kalır. Öncelik ve bağlı çiftler kanal bazında ayarlanır."),
+]
+
+MORE = {
+  "en": [("System health", "Checks named but muted outputs, shared delays and other set-up mistakes, with one quiet score."),
+         ("FX rack", "Every effect as a hardware-style faceplate, or a plain view."),
+         ("I/O patch and setup", "Inputs, outputs and console settings in one place."),
+         ("English and Turkish", "Switch the interface language at any time.")],
+  "tr": [("Sistem sağlığı", "İsimli ama mute çıkışları, ortak gecikmeleri ve diğer kurulum hatalarını tek bir sakin puanla gösterir."),
+         ("Efekt rafı", "Her efekt donanım görünümlü bir ön panel olarak ya da sade görünümde."),
+         ("I/O patch ve kurulum", "Girişler, çıkışlar ve konsol ayarları tek yerde."),
+         ("Türkçe ve İngilizce", "Arayüz dilini istediğiniz an değiştirin.")],
+}
+
+def home(L):
+    en = L == "en"
+    rows = []
+    for n, (img, alt, te, xe, tt, xt) in enumerate(FEATURES[1:]):
+        title, text = (te, xe) if en else (tt, xt)
+        rows.append(f"""<section class="feat{' flip' if n % 2 else ''}"><div class="wrap">
+  <div class="ftext"><p class="kicker">{n + 2:02d}</p><h2>{title}</h2><p>{text}</p></div>
+  <figure class="fimg"><img src="{img}" alt="{alt}" loading="lazy" width="1400"></figure>
+</div></section>""")
+    img, alt, te, xe, tt, xt = FEATURES[0]
+    more = "".join(f'<div><h3>{h}</h3><p>{t}</p></div>' for h, t in MORE[L])
+    v = [(vid, t) for vid, lg, t in VIDEOS if lg == L][0]
+    return f"""
+<section class="hero"><div class="wrap">
+  <p class="kicker">Smart Sound Engineer</p>
+  <h1>Rigo · Smart Tonmeister</h1>
+  <p class="lead">{'Console control, delay alignment, feedback suppression and automix for live sound, on your Mac, PC, iPad or phone.' if en else 'Canlı ses için konsol kontrolü, delay hizalama, feedback kesme ve otomiks; Mac, PC, iPad veya telefonunuzda.'}</p>
+  <p class="cta"><a class="btn" href="videos.html">{'Watch the overview' if en else 'Tanıtımı izleyin'}</a> <a class="btn ghost" href="download.html">{'Release status' if en else 'Yayın durumu'}</a></p>
+  <figure class="heroshot"><img src="{img}" alt="{alt}" width="1524" height="698"></figure>
+  <p class="herocap">{'Rigo connected to three consoles. Demo data; hardware testing is in progress.' if en else "Rigo üç konsola bağlı. Demo veriler; donanım testleri sürüyor."}</p>
+</div></section>
+<section class="feat"><div class="wrap">
+  <div class="ftext"><p class="kicker">01</p><h2>{te if en else tt}</h2><p>{xe if en else xt}</p></div>
+  <div class="fimg"><ul class="facts">
+    <li><b>{'Designed for' if en else 'Hedef konsollar'}</b> Yamaha DM7, CL · Behringer X32, WING, X Air · Midas M32 · HM Audio DM</li>
+    <li><b>{'Layers' if en else 'Katmanlar'}</b> Input 1–32, Aux, Bus, Matrix, DCA</li>
+    <li><b>{'Safety' if en else 'Güvenlik'}</b> {'Read-only until Write is on' if en else 'Write açılana kadar yalnızca okuma'}</li>
+  </ul><p><a href="consoles.html">{'Console status' if en else 'Konsol durumu'} →</a></p></div>
+</div></section>
+{''.join(rows)}
+<section class="sec band"><div class="wrap">
+  <h2>{'And more' if en else 'Ve dahası'}</h2>
+  <div class="grid4">{more}</div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>{'See it in action' if en else 'Çalışırken izleyin'}</h2>
+  {video(*v)}
+  <p class="small" style="margin-top:8px"><a href="videos.html">{'All videos' if en else 'Tüm videolar'} →</a></p>
+</div></section>
+""" + (TECH_EN if en else TECH_TR)
+
 def pages(L):
     en = L == "en"
     P = {}
-    P["index"] = (T[L]["title"], f"""
-<section class="intro"><div class="wrap">
-  <p class="kicker">{'Live-sound console control' if en else 'Canlı ses konsol kontrolü'}</p>
-  <h1>Rigo</h1>
-  <p>{'A second control surface for your digital mixing console. Rigo connects over the network and puts the mixer, the FX rack, diagnostic tools and your show files on a Mac, PC, tablet or phone.' if en else 'Dijital mikser konsolunuz için ikinci bir kontrol yüzeyi. Rigo ağ üzerinden bağlanır; mikseri, efekt rafını, tanılama araçlarını ve şov dosyalarınızı Mac, PC, tablet veya telefona taşır.'}</p>
-  <p class="notice">{'Rigo is in development. Builds are not released yet; this page will list them when they are.' if en else 'Rigo geliştirme aşamasında. Kurulum dosyaları henüz yayınlanmadı; yayınlandığında bu sayfada yer alacak.'}</p>
-</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-  {video(*[(v, t) for v, lg, t in VIDEOS if lg == L][0])}
-  <p class="small" style="margin-top:8px"><a href="videos.html">{'All videos' if en else 'Tüm videolar'} →</a></p>
-</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-  {rack(['Hall Reverb','Fair Comp'], .62, 300, 'Rigo FX rack, analog view. These panels are live: drag a control.' if en else 'Rigo efekt rafı, analog görünüm. Paneller canlıdır: bir kontrolü sürükleyin.')}
-</div></section>
-<section class="sec"><div class="wrap cols">
-  <div><h3>{'Mixer' if en else 'Mikser'}</h3><p>{'Faders, mute, solo, gate, compressor, EQ and insert status for every channel, in banks of 4, 8 or 16 depending on the screen.' if en else 'Her kanal için fader, mute, solo, gate, kompresör, EQ ve insert durumu; ekrana göre 4, 8 veya 16 kanallık bankalar.'}</p></div>
-  <div><h3>{'FX rack' if en else 'Efekt rafı'}</h3><p>{'Each effect opens as a hardware-style faceplate with real knobs, meters and switches. A plain view is available too.' if en else 'Her efekt; gerçek düğmeler, göstergeler ve anahtarlarla donanım tarzı bir ön panel olarak açılır. Sade görünüm de seçilebilir.'}</p></div>
-  <div><h3>{'Diagnose' if en else 'Tanılama'}</h3><p>{'Input checks, alignment helpers and feedback warnings, with one quiet system-health indicator.' if en else 'Giriş kontrolleri, hizalama yardımcıları ve feedback uyarıları; tek, sakin bir sistem durumu göstergesi.'}</p></div>
-</div></section>
-<section class="sec"><div class="wrap cols2">
-  <div><h2>{'Platforms' if en else 'Platformlar'}</h2><p>{'macOS, Windows, iPad, iPhone and Android, from one codebase. Release status is on the download page.' if en else 'Tek kod tabanından macOS, Windows, iPad, iPhone ve Android. Yayın durumu indirme sayfasında.'}</p><p><a href="download.html">{'Download status' if en else 'İndirme durumu'} →</a></p></div>
-  <div><h2>{'Consoles' if en else 'Konsollar'}</h2><p>{'First test consoles are Yamaha DM7, Yamaha CL, Behringer X32 and Midas M32, followed by WING, X Air and HM Audio DM. The console page shows the status of each one.' if en else 'İlk test konsolları Yamaha DM7, Yamaha CL, Behringer X32 ve Midas M32; ardından WING, X Air ve HM Audio DM geliyor. Her konsolun durumu konsollar sayfasında.'}</p><p><a href="consoles.html">{'Console list' if en else 'Konsol listesi'} →</a></p></div>
-</div></section>
-"""+(TECH_EN if en else TECH_TR)+"""""")
-
+    P["index"] = (T[L]["title"], home(L))
     P["features"] = ("Features · Rigo" if en else "Özellikler · Rigo", f"""
 <section class="intro"><div class="wrap">
   <h1>{'Features' if en else 'Özellikler'}</h1>

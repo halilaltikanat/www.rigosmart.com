@@ -7,7 +7,7 @@
 <meta name="description" content="Rigo is control software for live-sound digital mixing consoles. Mixer, FX rack, diagnostics and show files on Mac, Windows, iPad, iPhone and Android.">
 <link rel="alternate" hreflang="tr" href="index-tr.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="rigo-analog.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -16,27 +16,49 @@
   <div class="lang"><b>EN</b> · <a href="index-tr.html" hreflang="tr">TR</a></div>
 </div></header>
 <main>
-<section class="intro"><div class="wrap">
-  <p class="kicker">Live-sound console control</p>
-  <h1>Rigo</h1>
-  <p>A second control surface for your digital mixing console. Rigo connects over the network and puts the mixer, the FX rack, diagnostic tools and your show files on a Mac, PC, tablet or phone.</p>
-  <p class="notice">Rigo is in development. Builds are not released yet; this page will list them when they are.</p>
+<section class="hero"><div class="wrap">
+  <p class="kicker">Smart Sound Engineer</p>
+  <h1>Rigo · Smart Tonmeister</h1>
+  <p class="lead">Console control, delay alignment, feedback suppression and automix for live sound, on your Mac, PC, iPad or phone.</p>
+  <p class="cta"><a class="btn" href="videos.html">Watch the overview</a> <a class="btn ghost" href="download.html">Release status</a></p>
+  <figure class="heroshot"><img src="shot-console.jpg" alt="Rigo mixer view with three consoles connected" width="1524" height="698"></figure>
+  <p class="herocap">Rigo connected to three consoles. Demo data; hardware testing is in progress.</p>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
+<section class="feat"><div class="wrap">
+  <div class="ftext"><p class="kicker">01</p><h2>One surface for every console</h2><p>Faders, mute, gate, compressor, EQ and insert status for every channel, with input, aux, bus, matrix and DCA layers. Connect several consoles at once and switch between them with one tap. Nothing is written to a console until you turn Write on.</p></div>
+  <div class="fimg"><ul class="facts">
+    <li><b>Designed for</b> Yamaha DM7, CL · Behringer X32, WING, X Air · Midas M32 · HM Audio DM</li>
+    <li><b>Layers</b> Input 1–32, Aux, Bus, Matrix, DCA</li>
+    <li><b>Safety</b> Read-only until Write is on</li>
+  </ul><p><a href="consoles.html">Console status →</a></p></div>
+</div></section>
+<section class="feat"><div class="wrap">
+  <div class="ftext"><p class="kicker">02</p><h2>Control the mixer from your phone</h2><p>Keep the Mac at FOH next to the console and walk the room with an iPad or Android phone. Scan the QR code on the same Wi-Fi network; a PIN protects the session. A second code opens wireless alignment directly.</p></div>
+  <figure class="fimg"><img src="shot-remote.jpg" alt="Rigo remote control pairing screen with QR code and PIN" loading="lazy" width="1400"></figure>
+</div></section><section class="feat flip"><div class="wrap">
+  <div class="ftext"><p class="kicker">03</p><h2>Delay tower alignment</h2><p>Enter the distance to the tower and the air temperature. Rigo computes the speed of sound, adds a Haas offset and writes the delay to the chosen output, on matrix or main outputs depending on the console.</p></div>
+  <figure class="fimg"><img src="shot-align.jpg" alt="Rigo delay tower alignment panel" loading="lazy" width="1400"></figure>
+</div></section><section class="feat"><div class="wrap">
+  <div class="ftext"><p class="kicker">04</p><h2>Every output, measured or set by hand</h2><p>Type milliseconds, nudge by 0.1 or 1 ms, compute from distance, or send pink noise to one output and measure it automatically. Each output keeps its own delay, so towers at different distances never share one value.</p></div>
+  <figure class="fimg"><img src="shot-delay.jpg" alt="Rigo monitor and output delay list" loading="lazy" width="1400"></figure>
+</div></section><section class="feat flip"><div class="wrap">
+  <div class="ftext"><p class="kicker">05</p><h2>Automatic feedback suppression</h2><p>The Mac's microphone listens to the stage. Peaks that grow and stay at one frequency are flagged as feedback. In auto mode Rigo writes a narrow notch into the target bus EQ (X32 and M32 today, more consoles to follow).</p></div>
+  <figure class="fimg"><img src="shot-feedback.jpg" alt="Rigo feedback detection panel" loading="lazy" width="1400"></figure>
+</div></section><section class="feat"><div class="wrap">
+  <div class="ftext"><p class="kicker">06</p><h2>Smart StageMix</h2><p>Every channel appears as its instrument, at its place on the stage. The ring shows the live level, the number shows the fader, red means muted. Tap an instrument to open its channel, drag it to where it really stands, and move whole groups with one group fader.</p></div>
+  <figure class="fimg"><img src="shot-stagemix.jpg" alt="Rigo Smart StageMix stage plot" loading="lazy" width="1400"></figure>
+</div></section><section class="feat flip"><div class="wrap">
+  <div class="ftext"><p class="kicker">07</p><h2>Automix for speech</h2><p>Gain sharing on the Dugan principle, using the console's own meters and writing to its faders. The talker's microphone opens while the others duck, so total gain stays constant. Priority and linked pairs are set per channel.</p></div>
+  <figure class="fimg"><img src="shot-automix.jpg" alt="Rigo automix view" loading="lazy" width="1400"></figure>
+</div></section>
+<section class="sec band"><div class="wrap">
+  <h2>And more</h2>
+  <div class="grid4"><div><h3>System health</h3><p>Checks named but muted outputs, shared delays and other set-up mistakes, with one quiet score.</p></div><div><h3>FX rack</h3><p>Every effect as a hardware-style faceplate, or a plain view.</p></div><div><h3>I/O patch and setup</h3><p>Inputs, outputs and console settings in one place.</p></div><div><h3>English and Turkish</h3><p>Switch the interface language at any time.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>See it in action</h2>
   <figure class="video"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/gk_Mf24TeJQ?rel=0" title="Rigo Smart Tonmeister | Smart Mixer Control, Delay Alignment &amp; Automix for Live Sound" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Rigo Smart Tonmeister | Smart Mixer Control, Delay Alignment &amp; Automix for Live Sound</figcaption></figure>
   <p class="small" style="margin-top:8px"><a href="videos.html">All videos →</a></p>
-</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="shot scaled" style="--s:0.62"><div class="ra-rack" data-units="Hall Reverb|Fair Comp"></div></div><p class="shot-cap">Rigo FX rack, analog view. These panels are live: drag a control.</p>
-</div></section>
-<section class="sec"><div class="wrap cols">
-  <div><h3>Mixer</h3><p>Faders, mute, solo, gate, compressor, EQ and insert status for every channel, in banks of 4, 8 or 16 depending on the screen.</p></div>
-  <div><h3>FX rack</h3><p>Each effect opens as a hardware-style faceplate with real knobs, meters and switches. A plain view is available too.</p></div>
-  <div><h3>Diagnose</h3><p>Input checks, alignment helpers and feedback warnings, with one quiet system-health indicator.</p></div>
-</div></section>
-<section class="sec"><div class="wrap cols2">
-  <div><h2>Platforms</h2><p>macOS, Windows, iPad, iPhone and Android, from one codebase. Release status is on the download page.</p><p><a href="download.html">Download status →</a></p></div>
-  <div><h2>Consoles</h2><p>First test consoles are Yamaha DM7, Yamaha CL, Behringer X32 and Midas M32, followed by WING, X Air and HM Audio DM. The console page shows the status of each one.</p><p><a href="consoles.html">Console list →</a></p></div>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2>Technical data</h2>
@@ -60,6 +82,6 @@
   <span>Developed by Halil Altıkanat. © 2026</span>
   <span style="max-width:560px">Yamaha, Behringer, Midas, HM Audio, Allen & Heath, Soundcraft, DiGiCo and other product names are trademarks of their owners. Rigo is independent and not affiliated with or endorsed by them.</span>
 </div></footer>
-<script src="rigo-analog.js"></script><script src="site.js"></script>
+
 </body>
 </html>
