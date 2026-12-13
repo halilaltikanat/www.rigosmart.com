@@ -398,7 +398,7 @@ def page(L, key, title, body):
 <meta property="og:image" content="https://rigosmart.github.io/shot-console.jpg">
 <link rel="alternate" hreflang="{'tr' if en else 'en'}" href="{other}">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <header class="top"><div class="wrap">
