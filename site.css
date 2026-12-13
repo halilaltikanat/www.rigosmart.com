@@ -89,6 +89,7 @@ p{margin:0 0 1em}
 .intro p{font-size:18px;color:var(--ink2);max-width:760px}
 .feat{padding:72px 0;border-top:1px solid var(--rule)}
 .feat .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.feat.flip .wrap{grid-template-columns:7fr 5fr}
 .feat.flip .ftext{order:2}
 .ftext p{color:var(--ink2);font-size:17px}
 .num{font-size:13px;font-weight:700;color:var(--or2);letter-spacing:.12em}
@@ -177,6 +178,7 @@ details p{margin:10px 0 0;color:var(--ink2)}
   .nav{order:9;width:100%;margin:0;overflow-x:auto;gap:18px;padding-bottom:10px;white-space:nowrap}
   .lang{margin-left:auto}
   .feat .wrap,.cols2,.cols2v{grid-template-columns:1fr;gap:28px}
+  .feat.flip .wrap{grid-template-columns:1fr}
   .feat.flip .ftext{order:0}
   .grid4{grid-template-columns:repeat(2,1fr)}
   .phones{grid-template-columns:repeat(2,1fr)}
