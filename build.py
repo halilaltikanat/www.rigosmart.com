@@ -23,8 +23,8 @@ LOGO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="
 CHANNEL = "https://www.youtube.com/@RIGOSMART"
 # (YouTube id, language, title as published on the channel)
 VIDEOS = [
-    ("gk_Mf24TeJQ", "en", "Rigo Smart Tonmeister | Smart Mixer Control, Delay Alignment & Automix for Live Sound"),
-    ("KK1H4nst5oU", "tr", "Rigo Smart Tonmeister | Canlı Ses için Akıllı Mikser Kontrolü, Delay Hizalama ve Otomiks"),
+    ("gk_Mf24TeJQ", "en", "Rigo Smart Sound Engineer | Smart Mixer Control, Delay Alignment & Automix for Live Sound"),
+    ("KK1H4nst5oU", "tr", "Rigo Smart Sound Engineer | Canlı Ses için Akıllı Mikser Kontrolü, Delay Hizalama ve Otomiks"),
     ("DFwAtzdknIc", "zh", "Rigo 智能调音师 | 现场扩声智能调音台控制、延时对齐与自动混音"),
 ]
 LANGNAME = {"en": {"en": "English", "tr": "Turkish", "zh": "Chinese"},
@@ -60,7 +60,7 @@ CONSOLES = [
 
 T = {
  "en": {
-  "title": "Rigo · Smart Tonmeister",
+  "title": "Rigo Smart Sound Engineer",
   "desc": "Rigo is control software for live-sound digital mixing consoles. Mixer, FX rack, diagnostics and show files on Mac, Windows, iPad, iPhone and Android.",
   "status_dev": "In development", "status_design": "Designed for, hardware test pending", "status_nr": "Not yet released",
   "status_first": "First test console, hardware test pending", "status_planned": "Planned",
@@ -68,7 +68,7 @@ T = {
   "foot_tm": "Yamaha, Behringer, Midas, HM Audio, Allen & Heath, Soundcraft, DiGiCo and other product names are trademarks of their owners. Rigo is independent and not affiliated with or endorsed by them.",
  },
  "tr": {
-  "title": "Rigo · Smart Tonmeister",
+  "title": "Rigo Smart Sound Engineer",
   "desc": "Rigo, canlı ses dijital mikser konsolları için kontrol yazılımıdır. Mikser, efekt rafı, tanılama ve şov dosyaları; Mac, Windows, iPad, iPhone ve Android.",
   "status_dev": "Geliştiriliyor", "status_design": "Tasarlandı, donanım testi bekleniyor", "status_nr": "Henüz yayınlanmadı",
   "status_first": "İlk test konsolu, donanım testi bekleniyor", "status_planned": "Planlanıyor",
@@ -202,8 +202,8 @@ def home(L):
     v = [(vid, t) for vid, lg, t in VIDEOS if lg == L][0]
     return f"""
 <section class="hero"><div class="wrap">
-  <p class="kicker">Smart Sound Engineer</p>
-  <h1>Rigo · Smart Tonmeister</h1>
+  <p class="kicker">{'Live sound console software' if en else 'Canlı ses konsol yazılımı'}</p>
+  <h1>Rigo Smart Sound Engineer</h1>
   <p class="lead">{'Console control, delay alignment, feedback suppression and automix for live sound, on your Mac, PC, iPad or phone.' if en else 'Canlı ses için konsol kontrolü, delay hizalama, feedback kesme ve otomiks; Mac, PC, iPad veya telefonunuzda.'}</p>
   <p class="cta"><a class="btn" href="videos.html">{'Watch the overview' if en else 'Tanıtımı izleyin'}</a> <a class="btn ghost" href="download.html">{'Release status' if en else 'Yayın durumu'}</a></p>
   <figure class="heroshot"><img src="{img}" alt="{alt}" width="1524" height="698"></figure>
@@ -316,11 +316,9 @@ def pages(L):
 
     faq = ([("Which consoles does Rigo work with?", 'See the <a href="consoles.html">console list</a>. Each console shows whether it has been tested on real hardware.'),
             ("Does Rigo replace the console?", "No. It is a second control surface. The console keeps running the audio; Rigo sends control changes over the network."),
-            ("Is Rigo connected to Behringer, Midas or Yamaha?", "No. Rigo is independent software."),
             ("When will it be released?", 'Release dates will be posted on the <a href="download.html">download page</a>.')] if en else
            [("Rigo hangi konsollarla çalışır?", '<a href="consoles.html">Konsol listesine</a> bakın. Her konsolun gerçek donanımda test edilip edilmediği orada yazar.'),
             ("Rigo konsolun yerini alır mı?", "Hayır. İkinci bir kontrol yüzeyidir. Ses işlemeyi konsol yapar; Rigo ağ üzerinden kontrol değişikliklerini gönderir."),
-            ("Rigo'nun Behringer, Midas veya Yamaha ile bağlantısı var mı?", "Hayır. Rigo bağımsız bir yazılımdır."),
             ("Ne zaman yayınlanacak?", 'Yayın tarihleri <a href="download.html">indirme sayfasında</a> duyurulacak.')])
     fq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     order = sorted(VIDEOS, key=lambda x: (x[1] != L, x[1] != "en"))
@@ -387,7 +385,6 @@ def page(L, key, title, body):
 </main>
 <footer class="foot"><div class="wrap">
   <span>{T[L]['foot_dev']} © {YEAR}</span>
-  <span style="max-width:560px">{T[L]['foot_tm']}</span>
 </div></footer>
 {js}
 </body>
