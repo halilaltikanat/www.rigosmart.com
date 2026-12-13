@@ -2,7 +2,7 @@
 
 Website for Rigo, live-sound console control software by Halil Altıkanat.
 
-Live site: https://rigosmart.github.io/
+Live site: https://rigosmart.com
 
 - English pages: `index.html`, `features.html`, `consoles.html`, `download.html`, `manual.html`, `support.html`
 - Turkish pages: the same names ending in `-tr.html`
