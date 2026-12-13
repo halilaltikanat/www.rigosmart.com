@@ -277,6 +277,63 @@ def home(L):
 </div></section>
 """
 
+PRIVACY_DATE = {"en": "14 December 2026", "tr": "14 Aralık 2026"}
+PRIVACY = {
+"en": [
+ ("Summary", "<p>Rigo Smart Sound Engineer (\"Rigo\") is live-sound software for macOS, Windows and Android. It works on your own device and your own local network. Rigo has no user accounts, shows no ads and contains no analytics or tracking tools. We do not collect, sell or share your personal data.</p>"),
+ ("What Rigo does on your device", "<ul>"
+  "<li><b>Console connection.</b> Rigo finds and controls mixing consoles on your local network (Ethernet or Wi-Fi). Commands and meter data travel only between your device and your console. They are not sent to us.</li>"
+  "<li><b>Microphone.</b> Rigo uses the microphone only when you start a feature that listens to the room, such as feedback detection or measurement. The audio is analysed on your device in real time. Rigo does not record or store it and does not send it anywhere.</li>"
+  "<li><b>Remote control on your Wi-Fi.</b> If you turn on remote access, a phone or tablet on the same Wi-Fi can open Rigo with a PIN. This connection stays inside your local network.</li>"
+  "<li><b>Saved data.</b> Shows, settings, the PIN, an optional licence key and a log file are stored only on your device. Uninstalling Rigo removes them from Android.</li>"
+  "<li><b>Support report.</b> Rigo can create a support report (app version, device type, licence status and recent log lines) only when you ask for it. It stays on your device unless you choose to send it to us.</li>"
+  "<li><b>Licence check.</b> Licence keys are checked offline on your device. No licence data is sent to a server.</li>"
+  "</ul>"),
+ ("Android permissions", "<ul>"
+  "<li><b>Network and Wi-Fi</b>: to find and control consoles on your local network and to stay connected to a console's own Wi-Fi.</li>"
+  "<li><b>Microphone</b>: for the listening features above. You can deny it; console control still works.</li>"
+  "<li><b>Notifications and foreground service</b>: to show that Rigo is running and keep the console connection open while the screen is off.</li>"
+  "</ul>"),
+ ("Information you send us", "<p>If you contact us (for example through a GitHub issue or by email) we receive what you choose to send, such as your message, your email address or a support report. We use it only to answer you and to fix problems, and we do not share it with anyone else.</p>"),
+ ("This website", "<p>This website is hosted on GitHub Pages. GitHub may process technical data such as your IP address to deliver and protect the site; see GitHub's privacy statement. Video pages embed YouTube in privacy-enhanced mode (youtube-nocookie.com); YouTube may store data when you play a video. Downloads are served from GitHub. The site itself sets no cookies and uses no analytics.</p>"),
+ ("Children", "<p>Rigo is a professional audio tool and is not directed at children under 13.</p>"),
+ ("Changes", "<p>If this policy changes, we will update this page and its date.</p>"),
+ ("Contact", "<p>Developer: Halil Altıkanat. For privacy questions, see the <a href=\"support.html\">Support page</a> or open an issue on GitHub.</p>"),
+],
+"tr": [
+ ("Özet", "<p>Rigo Smart Sound Engineer (\"Rigo\"), macOS, Windows ve Android için canlı ses yazılımıdır. Kendi cihazınızda ve kendi yerel ağınızda çalışır. Rigo'da kullanıcı hesabı, reklam, analiz veya takip aracı yoktur. Kişisel verilerinizi toplamıyor, satmıyor ve kimseyle paylaşmıyoruz.</p>"),
+ ("Rigo cihazınızda ne yapar", "<ul>"
+  "<li><b>Konsol bağlantısı.</b> Rigo yerel ağınızdaki (Ethernet veya Wi-Fi) mikser konsollarını bulur ve yönetir. Komutlar ve metre verileri yalnızca cihazınız ile konsolunuz arasında gider. Bize gönderilmez.</li>"
+  "<li><b>Mikrofon.</b> Rigo mikrofonu yalnızca salonu dinleyen bir özelliği (feedback tespiti veya ölçüm gibi) siz başlattığınızda kullanır. Ses cihazınızda anlık olarak analiz edilir. Rigo sesi kaydetmez, saklamaz ve hiçbir yere göndermez.</li>"
+  "<li><b>Wi-Fi üzerinden uzaktan kontrol.</b> Uzaktan erişimi açarsanız aynı Wi-Fi'daki bir telefon veya tablet Rigo'yu PIN ile açabilir. Bu bağlantı yerel ağınızın içinde kalır.</li>"
+  "<li><b>Kaydedilen veriler.</b> Şovlar, ayarlar, PIN, isteğe bağlı lisans anahtarı ve kayıt (log) dosyası yalnızca cihazınızda saklanır. Android'de Rigo'yu kaldırdığınızda silinir.</li>"
+  "<li><b>Destek raporu.</b> Rigo, yalnızca siz istediğinizde bir destek raporu (uygulama sürümü, cihaz türü, lisans durumu ve son log satırları) oluşturur. Siz bize göndermediğiniz sürece cihazınızda kalır.</li>"
+  "<li><b>Lisans kontrolü.</b> Lisans anahtarları cihazınızda çevrimdışı kontrol edilir. Hiçbir lisans verisi bir sunucuya gönderilmez.</li>"
+  "</ul>"),
+ ("Android izinleri", "<ul>"
+  "<li><b>Ağ ve Wi-Fi</b>: yerel ağınızdaki konsolları bulmak, yönetmek ve konsolun kendi Wi-Fi'ına bağlı kalmak için.</li>"
+  "<li><b>Mikrofon</b>: yukarıdaki dinleme özellikleri için. İzni vermeyebilirsiniz; konsol kontrolü yine çalışır.</li>"
+  "<li><b>Bildirimler ve ön plan hizmeti</b>: Rigo'nun çalıştığını göstermek ve ekran kapalıyken konsol bağlantısını açık tutmak için.</li>"
+  "</ul>"),
+ ("Bize gönderdiğiniz bilgiler", "<p>Bizimle iletişime geçerseniz (örneğin GitHub issue veya e-posta ile) göndermeyi seçtiğiniz bilgileri, yani mesajınızı, e-posta adresinizi veya destek raporunu alırız. Bunları yalnızca size yanıt vermek ve sorunları düzeltmek için kullanır, kimseyle paylaşmayız.</p>"),
+ ("Bu web sitesi", "<p>Bu site GitHub Pages üzerinde barındırılır. GitHub, siteyi sunmak ve korumak için IP adresiniz gibi teknik verileri işleyebilir; ayrıntılar GitHub'ın gizlilik bildirimindedir. Video sayfaları YouTube'u gizlilik geliştirilmiş modda (youtube-nocookie.com) gösterir; bir videoyu oynattığınızda YouTube veri saklayabilir. İndirmeler GitHub üzerinden sunulur. Sitenin kendisi çerez kullanmaz ve analiz aracı içermez.</p>"),
+ ("Çocuklar", "<p>Rigo profesyonel bir ses aracıdır ve 13 yaşından küçük çocuklara yönelik değildir.</p>"),
+ ("Değişiklikler", "<p>Bu politika değişirse bu sayfayı ve tarihini güncelleriz.</p>"),
+ ("İletişim", "<p>Geliştirici: Halil Altıkanat. Gizlilikle ilgili sorular için <a href=\"support.html\">Destek sayfasına</a> bakın veya GitHub'da bir issue açın.</p>"),
+]}
+
+
+def privacy_body(L):
+    en = L == 'en'
+    secs = ''.join(f'<h2>{h}</h2>{b}' for h, b in PRIVACY[L])
+    return f"""
+<section class=\"intro\"><div class=\"wrap\">
+  <p class=\"kicker\">{'Privacy' if en else 'Gizlilik'}</p>
+  <h1>{'Privacy policy' if en else 'Gizlilik politikası'}</h1>
+  <p>{('Last updated: ' if en else 'Son güncelleme: ') + PRIVACY_DATE[L]}</p>
+</div></section>
+<section class=\"sec policy\" style=\"padding-top:0\"><div class=\"wrap\" style=\"max-width:820px\">{secs}</div></section>"""
+
 def pages(L):
     en = L == "en"
     P = {}
@@ -404,6 +461,7 @@ def pages(L):
     <p>{'Rigo is developed by Halil Altıkanat, music producer and sound engineer with over 15 years in studio mixing, live FOH and monitor mixing and broadcast audio.' if en else "Rigo'yu, stüdyo miksi, canlı FOH ve monitör miksi ile yayın sesinde 15 yılı aşkın deneyime sahip müzik prodüktörü ve ses mühendisi Halil Altıkanat geliştiriyor."}</p>
   </div>
 </div></section>""")
+    P["privacy"] = ("Privacy policy · Rigo" if en else "Gizlilik politikası · Rigo", privacy_body(L))
     return P
 
 def fn(L, key):
@@ -412,7 +470,7 @@ def fn(L, key):
 def page(L, key, title, body):
     en = L == "en"
     if L == "tr":
-        for k in ["index", "features", "consoles", "download", "videos", "manual", "support"]:
+        for k in ["index", "features", "consoles", "download", "videos", "manual", "support", "privacy"]:
             body = body.replace(f'href="{k}.html"', f'href="{fn("tr", k)}"')
     other = fn("tr" if en else "en", key)
     on = ' class="on"'
@@ -421,7 +479,7 @@ def page(L, key, title, body):
     dl = "Download" if en else "İndir"
     fcol = lambda h, items: f'<div><h4>{h}</h4>' + "".join(f'<a href="{u}">{t}</a>' for t, u in items) + "</div>"
     foot = (fcol("Product" if en else "Ürün", [(NAV[1][1][L], fn(L, "features")), (NAV[2][1][L], fn(L, "consoles")), (dl, fn(L, "download"))]) +
-            fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support"))]) +
+            fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support")), ("Privacy" if en else "Gizlilik", fn(L, "privacy"))]) +
             fcol("Follow" if en else "Takip", [("YouTube", CHANNEL), ("GitHub", REPO)]))
     return f"""<!doctype html>
 <html lang="{L}">
