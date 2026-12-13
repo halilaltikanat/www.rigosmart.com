@@ -4,30 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Consoles · Rigo</title>
-<meta name="description" content="Rigo is control software for live-sound digital mixing consoles. Mixer, FX rack, diagnostics and show files on Mac, Windows, iPad, iPhone and Android.">
+<meta name="description" content="Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.">
+<meta property="og:title" content="Rigo Smart Sound Engineer">
+<meta property="og:description" content="Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.">
+<meta property="og:image" content="https://rigosmart.github.io/shot-console.jpg">
 <link rel="alternate" hreflang="tr" href="consoles-tr.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="mark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff5a36" stroke-width="2.4"/><path d="M6 12h2l1.5-4 2 8 2-6 1.5 3H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>RIGO</a>
-  <nav class="nav"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="consoles.html" class="on">Consoles</a><a href="download.html">Download</a><a href="videos.html">Videos</a><a href="manual.html">Manual</a><a href="support.html">Support</a></nav>
-  <div class="lang"><b>EN</b> · <a href="consoles-tr.html" hreflang="tr">TR</a></div>
+  <a class="brand" href="index.html" aria-label="Rigo"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="lg-disc" cx="50" cy="50" r="47"/><circle class="lg-ring" cx="50" cy="50" r="38" pathLength="100"/><g class="lg-wave"><path pathLength="100" d="M22 52 C27 52 28 47 31 49 C33 51 34 58 36 55 C38 51 38 40 41 44 C43 48 43 66 46 60 C48 54 47 18 50 30 C53 44 52 78 55 66 C57 58 57 42 60 46 C62 50 62 60 64 56 C66 52 67 47 70 50 C72 52 74 52 78 52"/></g></svg><span class="bt"><span class="word">r<span class="i">ı</span>go</span><small>Smart Sound Engineer</small></span></a>
+  <nav class="nav"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="consoles.html" class="on">Consoles</a><a href="videos.html">Videos</a><a href="manual.html">Manual</a><a href="support.html">Support</a></nav>
+  <div class="lang"><b>EN</b><a href="consoles-tr.html" hreflang="tr">TR</a></div>
+  <a class="btn sm" href="download.html">Download</a>
 </div></header>
 <main>
 <section class="intro"><div class="wrap">
-  <h1>Supported consoles</h1>
-  <p>Rigo is designed for the consoles below. "Hardware test pending" means the control protocol is implemented from the published documentation but has not yet been checked on a real console. We will update each line as tests are done.</p>
+  <p class="kicker">Consoles</p>
+  <h1>Works with the desks you use</h1>
+  <p>Rigo talks to each console over its own network control protocol. Connect by cable or through a Wi-Fi access point, scan the network and the desk appears in Rigo.</p>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <table><tr><th>Console</th><th>Connection</th><th>Status</th></tr><tr><td>Yamaha DM7</td><td>Ethernet</td><td class="st"><span class="pill dev">First test console, hardware test pending</span></td></tr><tr><td>Yamaha CL series (CL1, CL3, CL5)</td><td>Ethernet</td><td class="st"><span class="pill dev">First test console, hardware test pending</span></td></tr><tr><td>Behringer X32 / Midas M32</td><td>Ethernet, OSC</td><td class="st"><span class="pill dev">First test console, hardware test pending</span></td></tr><tr><td>Behringer WING</td><td>Ethernet, OSC</td><td class="st"><span class="pill dev">Designed for, hardware test pending</span></td></tr><tr><td>Behringer X Air (XR12, XR16, XR18)</td><td>Ethernet / Wi-Fi, OSC</td><td class="st"><span class="pill dev">Designed for, hardware test pending</span></td></tr><tr><td>HM Audio DM series (16, 32, 64 ch)</td><td>Ethernet / Wi-Fi</td><td class="st"><span class="pill dev">Designed for, hardware test pending</span></td></tr><tr><td>Allen & Heath, Soundcraft, DiGiCo</td><td>Ethernet</td><td class="st"><span class="pill no">Planned</span></td></tr></table>
-  <p class="small" style="margin-top:14px">Using Rigo with a console that is not listed? Tell us on the support page.</p>
+  <div class="tscroll"><table><tr><th>Console</th><th>Connection</th><th>Rigo functions</th></tr><tr><td><b>Behringer X32 / Midas M32</b></td><td>Ethernet · OSC</td><td>Mixer, delay alignment, feedback notch, automix, line check, ring-out</td></tr><tr><td><b>Behringer WING</b></td><td>Ethernet · OSC</td><td>Mixer, delay alignment (matrix and main), automix, line check</td></tr><tr><td><b>Behringer X Air (XR12, XR16, XR18)</b></td><td>Ethernet / Wi-Fi · OSC</td><td>Mixer, automix, line check</td></tr><tr><td><b>Yamaha DM7</b></td><td>Ethernet</td><td>Mixer, delay alignment (matrix), automix, line check</td></tr><tr><td><b>Yamaha CL series (CL1, CL3, CL5)</b></td><td>Ethernet</td><td>Mixer, delay alignment (matrix), automix, line check</td></tr><tr><td><b>HM Audio DM series</b></td><td>Ethernet / Wi-Fi</td><td>Mixer, automix, line check</td></tr></table></div>
+  <p class="small" style="margin-top:16px">Available functions can differ by console model and firmware.</p>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
-  <span>Developed by Halil Altıkanat. © 2026</span>
-</div></footer>
-
+  <div class="fbrand"><a class="brand" href="index.html" aria-label="Rigo"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="lg-disc" cx="50" cy="50" r="47"/><circle class="lg-ring" cx="50" cy="50" r="38" pathLength="100"/><g class="lg-wave"><path pathLength="100" d="M22 52 C27 52 28 47 31 49 C33 51 34 58 36 55 C38 51 38 40 41 44 C43 48 43 66 46 60 C48 54 47 18 50 30 C53 44 52 78 55 66 C57 58 57 42 60 46 C62 50 62 60 64 56 C66 52 67 47 70 50 C72 52 74 52 78 52"/></g></svg><span class="bt"><span class="word">r<span class="i">ı</span>go</span><small>Smart Sound Engineer</small></span></a><p>Smart console control for live sound.</p></div>
+  <div class="fcols"><div><h4>Product</h4><a href="features.html">Features</a><a href="consoles.html">Consoles</a><a href="download.html">Download</a></div><div><h4>Resources</h4><a href="manual.html">Manual</a><a href="videos.html">Videos</a><a href="support.html">Support</a></div><div><h4>Follow</h4><a href="https://www.youtube.com/@RIGOSMART">YouTube</a><a href="https://github.com/rigosmart/rigosmart.github.io">GitHub</a></div></div>
+</div>
+<div class="wrap fline"><span>Developed by Halil Altıkanat. © 2026</span></div></footer>
 </body>
 </html>

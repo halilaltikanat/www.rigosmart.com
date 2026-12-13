@@ -4,43 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Features · Rigo</title>
-<meta name="description" content="Rigo is control software for live-sound digital mixing consoles. Mixer, FX rack, diagnostics and show files on Mac, Windows, iPad, iPhone and Android.">
+<meta name="description" content="Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.">
+<meta property="og:title" content="Rigo Smart Sound Engineer">
+<meta property="og:description" content="Rigo Smart Sound Engineer controls digital mixing consoles from Mac, Windows, iPad and Android: delay tower alignment, feedback suppression, automix, line check and Smart StageMix.">
+<meta property="og:image" content="https://rigosmart.github.io/shot-console.jpg">
 <link rel="alternate" hreflang="tr" href="features-tr.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=3"><link rel="stylesheet" href="rigo-analog.css">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="mark" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff5a36" stroke-width="2.4"/><path d="M6 12h2l1.5-4 2 8 2-6 1.5 3H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>RIGO</a>
-  <nav class="nav"><a href="index.html">Overview</a><a href="features.html" class="on">Features</a><a href="consoles.html">Consoles</a><a href="download.html">Download</a><a href="videos.html">Videos</a><a href="manual.html">Manual</a><a href="support.html">Support</a></nav>
-  <div class="lang"><b>EN</b> · <a href="features-tr.html" hreflang="tr">TR</a></div>
+  <a class="brand" href="index.html" aria-label="Rigo"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="lg-disc" cx="50" cy="50" r="47"/><circle class="lg-ring" cx="50" cy="50" r="38" pathLength="100"/><g class="lg-wave"><path pathLength="100" d="M22 52 C27 52 28 47 31 49 C33 51 34 58 36 55 C38 51 38 40 41 44 C43 48 43 66 46 60 C48 54 47 18 50 30 C53 44 52 78 55 66 C57 58 57 42 60 46 C62 50 62 60 64 56 C66 52 67 47 70 50 C72 52 74 52 78 52"/></g></svg><span class="bt"><span class="word">r<span class="i">ı</span>go</span><small>Smart Sound Engineer</small></span></a>
+  <nav class="nav"><a href="index.html">Overview</a><a href="features.html" class="on">Features</a><a href="consoles.html">Consoles</a><a href="videos.html">Videos</a><a href="manual.html">Manual</a><a href="support.html">Support</a></nav>
+  <div class="lang"><b>EN</b><a href="features-tr.html" hreflang="tr">TR</a></div>
+  <a class="btn sm" href="download.html">Download</a>
 </div></header>
 <main>
 <section class="intro"><div class="wrap">
-  <h1>Features</h1>
-  <p>What Rigo does today and what it is being built to do. Items marked in development are not finished.</p>
+  <p class="kicker">Features</p>
+  <h1>Smart tools for live sound</h1>
+  <p>Rigo connects to your console over the network and adds the tools a sound engineer reaches for at every show: alignment, feedback control, automix, line check and a live picture of the stage.</p>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <h2>FX rack</h2>
-  <p>Eight faceplate designs cover the effect families on the console: hall and plate reverb, tape delay, modulation, 31-band graphic EQ, tube compressor, de-esser and peak limiter. Every parameter the console exposes has a control on the panel.</p>
-  <div class="shot scaled" style="--s:0.62"><div class="ra-rack" data-units="Stereo Delay|Graphic EQ|Precision Limiter"></div></div>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cards"><div class="card"><img src="shot-console.jpg" alt="Rigo console view with three consoles connected" loading="lazy" width="1568" height="709"><h3>One surface for every console</h3><p>Faders, mute, gate, compressor, EQ and insert status for every channel, with Input, Aux, Bus, Matrix and DCA layers. Connect several consoles at once and switch between them with one tap. Write mode decides when changes go to the desk, so you can prepare a show without touching the live mix.</p></div><div class="card"><img src="shot-align.jpg" alt="Rigo delay tower alignment panel" loading="lazy" width="1568" height="709"><h3>Delay tower alignment</h3><p>Enter the distance to the tower and the air temperature. Rigo computes the speed of sound, adds a Haas offset and writes the delay to the chosen output: Out 1-16 on X32, Matrix or Main on WING, Matrix on Yamaha.</p></div><div class="card"><img src="shot-delay.jpg" alt="Rigo monitor and output delay list" loading="lazy" width="1568" height="709"><h3>Every output, measured or set by hand</h3><p>Type milliseconds, nudge by 0.1 or 1 ms, compute from distance, or send pink noise to a single output and measure it automatically. Every output keeps its own delay, so towers at different distances never share one value.</p></div><div class="card"><img src="shot-feedback.jpg" alt="Rigo feedback detection panel" loading="lazy" width="1568" height="709"><h3>Automatic feedback suppression</h3><p>A microphone on the computer listens to the stage. Peaks that grow and stay at one frequency are caught as feedback, and in auto mode Rigo writes a narrow notch into the target bus EQ.</p></div><div class="card"><img src="shot-stagemix.jpg" alt="Rigo Smart StageMix stage plot" loading="lazy" width="1568" height="709"><h3>Smart StageMix</h3><p>Every channel appears as its instrument, at its place on the stage. The ring shows the live level, the number shows the fader, red means muted. Tap an instrument to open its channel, drag it to where it really stands and move whole groups with one group fader.</p></div><div class="card"><img src="shot-automix.jpg" alt="Rigo automix view" loading="lazy" width="1568" height="709"><h3>Automix for speech</h3><p>Gain sharing on the Dugan principle, using the console's own meters and writing to its faders. The talker's microphone opens while the others duck, so total gain stays constant. Priority and linked pairs are set per channel.</p></div><div class="card"><img src="shot-linecheck.jpg" alt="Rigo line check view" loading="lazy" width="1568" height="709"><h3>Line check in minutes</h3><p>Give signal to each microphone in turn. Rigo marks the live channel, holds the peak, flags clipping or weak signals and suggests trim for a −12 dBFS peak. Apply all suggested trims with one button.</p></div><div class="card"><img src="shot-diagnose.jpg" alt="Rigo system health and diagnose panel" loading="lazy" width="1568" height="709"><h3>System health at a glance</h3><p>Diagnose reads the whole console and reports what needs a look: a tower output that is named but muted, several outputs sharing one delay, and other set-up mistakes, summed up in one calm health score.</p></div></div></div></section>
+<section class="sec mobile"><div class="wrap">
+  <div class="mhead"><p class="kicker">iPad · iPhone · Android</p>
+  <h2 class="big">The mixer in your hand</h2>
+  <p>Keep the computer at front of house and walk the room with a phone or tablet. Scan the QR code on the same Wi-Fi and the full Rigo surface opens: channels, alignment, feedback and the complete menu. The session is protected with a PIN.</p></div>
+  <div class="phones">
+   <figure class="phone"><div class="pframe"><img src="m-console.jpg" alt="Rigo on Android: console" loading="lazy" width="500" height="723"></div><figcaption>Console</figcaption></figure>
+   <figure class="phone"><div class="pframe"><img src="m-align.jpg" alt="Rigo on Android: delay alignment" loading="lazy" width="500" height="723"></div><figcaption>Align</figcaption></figure>
+   <figure class="phone"><div class="pframe"><img src="m-feedback.jpg" alt="Rigo on Android: feedback" loading="lazy" width="500" height="723"></div><figcaption>Feedback</figcaption></figure>
+   <figure class="phone"><div class="pframe"><img src="m-menu.jpg" alt="Rigo on Android: menu" loading="lazy" width="500" height="723"></div><figcaption>Menu</figcaption></figure>
+  </div>
 </div></section>
-<section class="sec"><div class="wrap">
-  <table>
-   <tr><th>Area</th><th>What it does</th><th>Status</th></tr>
-   <tr><td>Connection</td><td>Finds consoles on the local network; connects by IP address.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>Write mode</td><td>Changes go to the console only while Write is on. With Write off you can prepare a show without touching the live mix.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>Mixer</td><td>Inputs, aux, bus, main and DCA layers; fader, mute, solo, dynamics, EQ and insert status.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>FX rack</td><td>Analog faceplates or plain view for each FX slot; change effect type per slot.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>Diagnose</td><td>Diagnose, Align, Feedback and Automix tools; system-health score.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>Shows</td><td>Save and load show files and scenes; undo and redo.</td><td class="st"><span class="pill dev">In development</span></td></tr>
-   <tr><td>Languages</td><td>English, Türkçe, Chinese, Spanish (manuals)</td><td class="st"><span class="pill dev">In development</span></td></tr>
-  </table>
+<section class="sec band"><div class="wrap">
+  <h2 class="big">More tools</h2>
+  <div class="grid4"><div class="mi"><h3>Monitor ring-out</h3><p>Raises a wedge bus step by step, finds each feedback frequency, writes a notch and leaves a safety margin.</p></div><div class="mi"><h3>Measurement</h3><p>System and wireless latency calibration, distance reference and auto measure for every output.</p></div><div class="mi"><h3>DAW multitrack</h3><p>Names and arms DAW tracks from the console channel names; record, play and stop from Rigo.</p></div><div class="mi"><h3>Show, rider and patch</h3><p>Save the console and input list as a show, compare before loading, keep rider and patch together.</p></div><div class="mi"><h3>I/O patch and setup</h3><p>Inputs, outputs and console settings in one place.</p></div><div class="mi"><h3>Undo and history</h3><p>Every change Rigo makes can be stepped back.</p></div><div class="mi"><h3>Demo consoles</h3><p>Learn Rigo with simulated X32, XR18 and WING desks, no hardware needed.</p></div><div class="mi"><h3>Four languages</h3><p>Manuals in English, Turkish, Spanish and Chinese.</p></div></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
-  <span>Developed by Halil Altıkanat. © 2026</span>
-</div></footer>
-<script src="rigo-analog.js"></script><script src="site.js"></script>
+  <div class="fbrand"><a class="brand" href="index.html" aria-label="Rigo"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="lg-disc" cx="50" cy="50" r="47"/><circle class="lg-ring" cx="50" cy="50" r="38" pathLength="100"/><g class="lg-wave"><path pathLength="100" d="M22 52 C27 52 28 47 31 49 C33 51 34 58 36 55 C38 51 38 40 41 44 C43 48 43 66 46 60 C48 54 47 18 50 30 C53 44 52 78 55 66 C57 58 57 42 60 46 C62 50 62 60 64 56 C66 52 67 47 70 50 C72 52 74 52 78 52"/></g></svg><span class="bt"><span class="word">r<span class="i">ı</span>go</span><small>Smart Sound Engineer</small></span></a><p>Smart console control for live sound.</p></div>
+  <div class="fcols"><div><h4>Product</h4><a href="features.html">Features</a><a href="consoles.html">Consoles</a><a href="download.html">Download</a></div><div><h4>Resources</h4><a href="manual.html">Manual</a><a href="videos.html">Videos</a><a href="support.html">Support</a></div><div><h4>Follow</h4><a href="https://www.youtube.com/@RIGOSMART">YouTube</a><a href="https://github.com/rigosmart/rigosmart.github.io">GitHub</a></div></div>
+</div>
+<div class="wrap fline"><span>Developed by Halil Altıkanat. © 2026</span></div></footer>
 </body>
 </html>
