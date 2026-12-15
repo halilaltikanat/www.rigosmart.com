@@ -11,6 +11,7 @@ VERSION = "0.6"
 REPO = "https://github.com/rigosmart/rigosmart.github.io"
 REL = REPO + "/releases/latest"
 DL = REL + "/download/"
+PLAY_TEST = "https://play.google.com/apps/internaltest/4700717307950098555"
 CHANNEL = "https://www.youtube.com/@RIGOSMART"
 
 NAV = [("index", {"en": "Overview", "tr": "Genel bakış"}),
@@ -179,10 +180,10 @@ DOWNLOADS = [
    "macOS", "Zip'i açın, Rigo'yu Uygulamalar'a sürükleyin. İlk açılışta: Rigo'ya sağ tık, Aç."),
   ("win", "Rigo-Setup.exe", "40.4 MB", "Windows installer", "Double-click and Rigo opens when setup is done. Everything it needs is included.",
    "Windows kurulum", "Çift tıklayın; kurulum bitince Rigo açılır. Gereken her şey içindedir."),
-  ("winp", "Rigo-Portable.zip", "40.3 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
+  ("winp", "Rigo-Portable.zip", "39.9 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
    "Windows taşınabilir", "Kurulum ve yönetici hakkı gerekmez. Zip'i açıp Rigo.exe'yi çalıştırın."),
-  ("apk", "Rigo-demo-debug.apk", "44.7 MB", "Android app", "Remote screen for your phone or tablet. Install the APK and enter the address Rigo shows.",
-   "Android uygulaması", "Telefon veya tablet için uzaktan ekran. APK'yı kurun ve Rigo'nun gösterdiği adresi girin."),
+  ("apk", "Google Play", "", "Android app", "Remote screen for your phone or tablet. Join the Google Play test, install Rigo and enter the address Rigo shows.",
+   "Android uygulaması", "Telefon veya tablet için uzaktan ekran. Google Play testine katılın, Rigo'yu kurun ve Rigo'nun gösterdiği adresi girin."),
 ]
 
 def download_cards(L):
@@ -190,8 +191,10 @@ def download_cards(L):
     out = []
     for key, f, size, ne, xe, nt, xt in DOWNLOADS:
         name, note = (ne, xe) if en else (nt, xt)
+        href = PLAY_TEST if key == "apk" else DL + f
+        label = ("Get it on Google Play" if en else "Google Play'den al") if key == "apk" else ("Download" if en else "İndir")
         out.append(f'<div class="dl"><p class="kicker">{name}</p><h3>{f}</h3><p>{note}</p>'
-                   f'<p class="dlrow"><a class="btn" href="{DL}{f}">{"Download" if en else "İndir"}</a><span class="small">{size}</span></p></div>')
+                   f'<p class="dlrow"><a class="btn" href="{href}">{label}</a><span class="small">{size}</span></p></div>')
     ios = ('<div class="dl"><p class="kicker">iPad · iPhone</p><h3>' + ('No installation' if en else 'Kurulum gerekmez') + '</h3><p>' +
            ('Press iPad · Android in Rigo, scan the QR code on the same Wi-Fi, then Share, Add to Home Screen.' if en else
             "Rigo'da iPad · Android'e basın, aynı Wi-Fi'da QR kodu okutun, sonra Paylaş, Ana Ekrana Ekle.") + '</p></div>')
