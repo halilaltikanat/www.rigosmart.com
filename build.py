@@ -178,9 +178,9 @@ DOWNLOADS = [
   # key, file, size, EN name, EN note, TR name, TR note
   ("mac", "Rigo.zip", "1.3 MB", "macOS", "Unzip, drag Rigo to Applications. First start: right-click Rigo, Open.",
    "macOS", "Zip'i açın, Rigo'yu Uygulamalar'a sürükleyin. İlk açılışta: Rigo'ya sağ tık, Aç."),
-  ("win", "Rigo-Setup.exe", "40.4 MB", "Windows installer", "Double-click and Rigo opens when setup is done. Everything it needs is included.",
+  ("win", "Rigo-Setup.exe", "35.5 MB", "Windows installer", "Double-click and Rigo opens when setup is done. Everything it needs is included.",
    "Windows kurulum", "Çift tıklayın; kurulum bitince Rigo açılır. Gereken her şey içindedir."),
-  ("winp", "Rigo-Portable.zip", "39.9 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
+  ("winp", "Rigo-Portable.zip", "38 MB", "Windows portable", "No installation and no admin rights. Unzip and start Rigo.exe.",
    "Windows taşınabilir", "Kurulum ve yönetici hakkı gerekmez. Zip'i açıp Rigo.exe'yi çalıştırın."),
   ("apk", "Google Play", "", "Android app", "Remote screen for your phone or tablet. Join the Google Play test, install Rigo and enter the address Rigo shows.",
    "Android uygulaması", "Telefon veya tablet için uzaktan ekran. Google Play testine katılın, Rigo'yu kurun ve Rigo'nun gösterdiği adresi girin."),
