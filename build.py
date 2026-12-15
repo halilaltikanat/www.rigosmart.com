@@ -280,22 +280,22 @@ def home(L):
 </div></section>
 """
 
-PRIVACY_DATE = {"en": "14 December 2026", "tr": "14 Aralık 2026"}
+PRIVACY_DATE = {"en": "15 December 2026", "tr": "15 Aralık 2026"}
 PRIVACY = {
 "en": [
- ("Summary", "<p>Rigo Smart Sound Engineer (\"Rigo\") is live-sound software for macOS, Windows and Android. It works on your own device and your own local network. Rigo has no user accounts, shows no ads and contains no analytics or tracking tools. We do not collect, sell or share your personal data.</p>"),
+ ("Summary", "<p>Rigo Smart Sound Engineer (\"Rigo\") is live-sound software for macOS, Windows and Android. It works on your own device and your own local network. Rigo has no user accounts and contains no analytics tools. The free Android version shows ads from Google AdMob; buying Rigo Pro removes them. We do not collect or sell your personal data ourselves.</p>"),
  ("What Rigo does on your device", "<ul>"
   "<li><b>Console connection.</b> Rigo finds and controls mixing consoles on your local network (Ethernet or Wi-Fi). Commands and meter data travel only between your device and your console. They are not sent to us.</li>"
   "<li><b>Microphone.</b> Rigo uses the microphone only when you start a feature that listens to the room, such as feedback detection or measurement. The audio is analysed on your device in real time. Rigo does not record or store it and does not send it anywhere.</li>"
   "<li><b>Remote control on your Wi-Fi.</b> If you turn on remote access, a phone or tablet on the same Wi-Fi can open Rigo with a PIN. This connection stays inside your local network.</li>"
   "<li><b>Saved data.</b> Shows, settings, the PIN, an optional licence key and a log file are stored only on your device. Uninstalling Rigo removes them from Android.</li>"
   "<li><b>Support report.</b> Rigo can create a support report (app version, device type, licence status and recent log lines) only when you ask for it. It stays on your device unless you choose to send it to us.</li>"
-  "<li><b>Licence check.</b> Licence keys are checked offline on your device. No licence data is sent to a server.</li>"
+  "<li><b>Licence check.</b> Licence keys are checked offline on your device. No licence data is sent to our servers.</li><li><b>Purchases on Android.</b> Rigo Pro is bought through Google Play Billing. Google handles the payment; we receive only confirmation that the purchase is valid, not your payment details.</li><li><b>Ads on Android.</b> The free Android version shows banner ads from Google AdMob. To show and measure ads, Google may collect your device's advertising ID, approximate location from your IP address, and device and app interaction data, as described in Google's privacy policy (policies.google.com/privacy). You can reset or delete your advertising ID in your Android settings. Ads are turned off once Rigo Pro is purchased.</li>"
   "</ul>"),
  ("Android permissions", "<ul>"
   "<li><b>Network and Wi-Fi</b>: to find and control consoles on your local network and to stay connected to a console's own Wi-Fi.</li>"
   "<li><b>Microphone</b>: for the listening features above. You can deny it; console control still works.</li>"
-  "<li><b>Notifications and foreground service</b>: to show that Rigo is running and keep the console connection open while the screen is off.</li>"
+  "<li><b>Notifications and foreground service</b>: to show that Rigo is running and keep the console connection open while the screen is off.</li><li><b>Advertising ID</b>: used by Google AdMob in the free version to show ads.</li>"
   "</ul>"),
  ("Information you send us", "<p>If you contact us (for example through a GitHub issue or by email) we receive what you choose to send, such as your message, your email address or a support report. We use it only to answer you and to fix problems, and we do not share it with anyone else.</p>"),
  ("This website", "<p>This website is hosted on GitHub Pages. GitHub may process technical data such as your IP address to deliver and protect the site; see GitHub's privacy statement. Video pages embed YouTube in privacy-enhanced mode (youtube-nocookie.com); YouTube may store data when you play a video. Downloads are served from GitHub. The site itself sets no cookies and uses no analytics.</p>"),
@@ -304,19 +304,19 @@ PRIVACY = {
  ("Contact", "<p>Developer: Halil Altıkanat. For privacy questions, see the <a href=\"support.html\">Support page</a> or open an issue on GitHub.</p>"),
 ],
 "tr": [
- ("Özet", "<p>Rigo Smart Sound Engineer (\"Rigo\"), macOS, Windows ve Android için canlı ses yazılımıdır. Kendi cihazınızda ve kendi yerel ağınızda çalışır. Rigo'da kullanıcı hesabı, reklam, analiz veya takip aracı yoktur. Kişisel verilerinizi toplamıyor, satmıyor ve kimseyle paylaşmıyoruz.</p>"),
+ ("Özet", "<p>Rigo Smart Sound Engineer (\"Rigo\"), macOS, Windows ve Android için canlı ses yazılımıdır. Kendi cihazınızda ve kendi yerel ağınızda çalışır. Rigo'da kullanıcı hesabı ve analiz aracı yoktur. Ücretsiz Android sürümü Google AdMob reklamları gösterir; Rigo Pro satın alındığında reklamlar kalkar. Kişisel verilerinizi kendimiz toplamıyor ve satmıyoruz.</p>"),
  ("Rigo cihazınızda ne yapar", "<ul>"
   "<li><b>Konsol bağlantısı.</b> Rigo yerel ağınızdaki (Ethernet veya Wi-Fi) mikser konsollarını bulur ve yönetir. Komutlar ve metre verileri yalnızca cihazınız ile konsolunuz arasında gider. Bize gönderilmez.</li>"
   "<li><b>Mikrofon.</b> Rigo mikrofonu yalnızca salonu dinleyen bir özelliği (feedback tespiti veya ölçüm gibi) siz başlattığınızda kullanır. Ses cihazınızda anlık olarak analiz edilir. Rigo sesi kaydetmez, saklamaz ve hiçbir yere göndermez.</li>"
   "<li><b>Wi-Fi üzerinden uzaktan kontrol.</b> Uzaktan erişimi açarsanız aynı Wi-Fi'daki bir telefon veya tablet Rigo'yu PIN ile açabilir. Bu bağlantı yerel ağınızın içinde kalır.</li>"
   "<li><b>Kaydedilen veriler.</b> Şovlar, ayarlar, PIN, isteğe bağlı lisans anahtarı ve kayıt (log) dosyası yalnızca cihazınızda saklanır. Android'de Rigo'yu kaldırdığınızda silinir.</li>"
   "<li><b>Destek raporu.</b> Rigo, yalnızca siz istediğinizde bir destek raporu (uygulama sürümü, cihaz türü, lisans durumu ve son log satırları) oluşturur. Siz bize göndermediğiniz sürece cihazınızda kalır.</li>"
-  "<li><b>Lisans kontrolü.</b> Lisans anahtarları cihazınızda çevrimdışı kontrol edilir. Hiçbir lisans verisi bir sunucuya gönderilmez.</li>"
+  "<li><b>Lisans kontrolü.</b> Lisans anahtarları cihazınızda çevrimdışı kontrol edilir. Hiçbir lisans verisi sunucularımıza gönderilmez.</li><li><b>Android'de satın alma.</b> Rigo Pro, Google Play Faturalandırma ile satın alınır. Ödemeyi Google yapar; biz yalnızca satın almanın geçerli olduğu bilgisini alırız, ödeme bilgilerinizi almayız.</li><li><b>Android'de reklamlar.</b> Ücretsiz Android sürümü Google AdMob banner reklamları gösterir. Reklam göstermek ve ölçmek için Google, cihazınızın reklam kimliğini, IP adresinizden yaklaşık konumunuzu ve cihaz ile uygulama etkileşim verilerini Google'ın gizlilik politikasında (policies.google.com/privacy) anlatıldığı şekilde toplayabilir. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz. Rigo Pro satın alındığında reklamlar kapanır.</li>"
   "</ul>"),
  ("Android izinleri", "<ul>"
   "<li><b>Ağ ve Wi-Fi</b>: yerel ağınızdaki konsolları bulmak, yönetmek ve konsolun kendi Wi-Fi'ına bağlı kalmak için.</li>"
   "<li><b>Mikrofon</b>: yukarıdaki dinleme özellikleri için. İzni vermeyebilirsiniz; konsol kontrolü yine çalışır.</li>"
-  "<li><b>Bildirimler ve ön plan hizmeti</b>: Rigo'nun çalıştığını göstermek ve ekran kapalıyken konsol bağlantısını açık tutmak için.</li>"
+  "<li><b>Bildirimler ve ön plan hizmeti</b>: Rigo'nun çalıştığını göstermek ve ekran kapalıyken konsol bağlantısını açık tutmak için.</li><li><b>Reklam kimliği</b>: ücretsiz sürümde Google AdMob'un reklam göstermesi için kullanılır.</li>"
   "</ul>"),
  ("Bize gönderdiğiniz bilgiler", "<p>Bizimle iletişime geçerseniz (örneğin GitHub issue veya e-posta ile) göndermeyi seçtiğiniz bilgileri, yani mesajınızı, e-posta adresinizi veya destek raporunu alırız. Bunları yalnızca size yanıt vermek ve sorunları düzeltmek için kullanır, kimseyle paylaşmayız.</p>"),
  ("Bu web sitesi", "<p>Bu site GitHub Pages üzerinde barındırılır. GitHub, siteyi sunmak ve korumak için IP adresiniz gibi teknik verileri işleyebilir; ayrıntılar GitHub'ın gizlilik bildirimindedir. Video sayfaları YouTube'u gizlilik geliştirilmiş modda (youtube-nocookie.com) gösterir; bir videoyu oynattığınızda YouTube veri saklayabilir. İndirmeler GitHub üzerinden sunulur. Sitenin kendisi çerez kullanmaz ve analiz aracı içermez.</p>"),
