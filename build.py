@@ -482,7 +482,7 @@ def page(L, key, title, body):
     dl = "Download" if en else "İndir"
     fcol = lambda h, items: f'<div><h4>{h}</h4>' + "".join(f'<a href="{u}">{t}</a>' for t, u in items) + "</div>"
     foot = (fcol("Product" if en else "Ürün", [(NAV[1][1][L], fn(L, "features")), (NAV[2][1][L], fn(L, "consoles")), (dl, fn(L, "download"))]) +
-            fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support")), ("Privacy" if en else "Gizlilik", fn(L, "privacy"))]) +
+            fcol("Resources" if en else "Kaynaklar", [(NAV[4][1][L], fn(L, "manual")), (NAV[3][1][L], fn(L, "videos")), (NAV[5][1][L], fn(L, "support")), ("Privacy" if en else "Gizlilik", fn(L, "privacy")), ("Terms" if en else "Şartlar", fn(L, "terms"))]) +
             fcol("Follow" if en else "Takip", [("YouTube", CHANNEL), ("GitHub", REPO)]))
     return f"""<!doctype html>
 <html lang="{L}">
