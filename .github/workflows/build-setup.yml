@@ -1,0 +1,71 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  release:
+    types: [edited]
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v0.6
+    steps:
+      - name: Get Rigo-Portable.zip from the release
+        shell: pwsh
+        run: |
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p Rigo-Portable.zip -D dl
+          Expand-Archive dl/Rigo-Portable.zip -DestinationPath portable
+          $exe = Get-ChildItem portable -Recurse -Filter Rigo.exe | Select-Object -First 1
+          if (-not $exe) { throw "Rigo.exe not found in Rigo-Portable.zip" }
+          "APPDIR=$($exe.DirectoryName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Write installer script
+        shell: pwsh
+        run: |
+          @"
+          [Setup]
+          AppId={{6F3C2A1E-9B7D-4C52-8E2A-52A1D0B3E160}
+          AppName=Rigo Smart Sound Engineer
+          AppVersion=0.6.1
+          AppPublisher=Rigo Smart
+          AppPublisherURL=https://www.rigosmart.com
+          DefaultDirName={autopf}\Rigo Smart Sound Engineer
+          DefaultGroupName=Rigo Smart Sound Engineer
+          PrivilegesRequiredOverridesAllowed=dialog
+          OutputDir=out
+          OutputBaseFilename=Rigo-Setup
+          Compression=lzma2
+          SolidCompression=yes
+          ArchitecturesInstallIn64BitMode=x64compatible
+          SetupIconFile=
+          UninstallDisplayIcon={app}\Rigo.exe
+
+          [Files]
+          Source: "$env:APPDIR\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+
+          [Icons]
+          Name: "{group}\Rigo Smart Sound Engineer"; Filename: "{app}\Rigo.exe"
+          Name: "{autodesktop}\Rigo Smart Sound Engineer"; Filename: "{app}\Rigo.exe"
+
+          [Run]
+          Filename: "{app}\Rigo.exe"; Description: "Start Rigo"; Flags: nowait postinstall skipifsilent
+          "@ | Out-File rigo.iss -Encoding utf8
+          (Get-Content rigo.iss) | Where-Object { $_ -notmatch '^SetupIconFile=$' } | Set-Content rigo.iss -Encoding utf8
+
+      - name: Build Rigo-Setup.exe
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" rigo.iss'
+
+      - name: Upload to the release
+        shell: pwsh
+        run: gh release upload $env:TAG out/Rigo-Setup.exe -R $env:GITHUB_REPOSITORY --clobber
