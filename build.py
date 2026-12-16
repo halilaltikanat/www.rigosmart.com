@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DEV = "Halil Altıkanat"
 YEAR = "2026"
 VERSION = "0.6"
+ANDROID_VERSION = "0.6.3"
 REPO = "https://github.com/rigosmart/rigosmart.github.io"
 REL = REPO + "/releases/latest"
 DL = REL + "/download/"
@@ -193,7 +194,8 @@ def download_cards(L):
         name, note = (ne, xe) if en else (nt, xt)
         href = PLAY_TEST if key == "apk" else DL + f
         label = ("Get it on Google Play" if en else "Google Play'den al") if key == "apk" else ("Download" if en else "İndir")
-        out.append(f'<div class="dl"><p class="kicker">{name}</p><h3>{f}</h3><p>{note}</p>'
+        heading = f"{f} · {ANDROID_VERSION}" if key == "apk" else f
+        out.append(f'<div class="dl"><p class="kicker">{name}</p><h3>{heading}</h3><p>{note}</p>'
                    f'<p class="dlrow"><a class="btn" href="{href}">{label}</a><span class="small">{size}</span></p></div>')
     ios = ('<div class="dl"><p class="kicker">iPad · iPhone</p><h3>' + ('No installation' if en else 'Kurulum gerekmez') + '</h3><p>' +
            ('Press iPad · Android in Rigo, scan the QR code on the same Wi-Fi, then Share, Add to Home Screen.' if en else
